@@ -221,11 +221,18 @@ __marimo__/
 
 # Local models and recordings
 /.conda-env/
-/checkpoints/
+/checkpoints/*
+!/checkpoints/ad01.h5
 /recordings/
-/dev_data/
+/dev_data/*
+!/dev_data/ToyCar/
+/dev_data/ToyCar/*
+!/dev_data/ToyCar/test/
+/dev_data/ToyCar/test/*
 /eval_data/
-/results/
+/results/*
+!/results/toycar-scores.csv
 /outputs/
 /multirun/
 *.[wW][aA][vV]
+!/dev_data/ToyCar/test/*_id_0[1-4]_000000[0-2][0-9].wav

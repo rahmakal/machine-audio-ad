@@ -18,6 +18,32 @@ conda activate machine-audio-ad
 If the environment already exists, activate it and run `python -m pip install -e .`
 to install the package and its Hydra dependency.
 
+## Dashboard demo files
+
+The dashboard uses these files:
+
+- `checkpoints/ad01.h5`: the model used to score recordings.
+- A small selection of `dev_data/ToyCar/test/*.wav`: recordings shown in the dashboard.
+- `results/toycar-scores.csv`: saved scores used for evaluation metrics, score
+  distributions, and suggested demo thresholds.
+
+The ignore rules permit the first 30 normal and anomalous recordings for each
+ToyCar machine ID (01–04) to keep the demo download smaller. The full test set
+can still be used locally for evaluation.
+
+If these files are absent from your clone, obtain the checkpoint and extract the
+ToyCar test recordings from the [DCASE 2020 development dataset](https://zenodo.org/records/3678171)
+into `dev_data/ToyCar/test/`. Generate the scores with:
+
+```bash
+python main.py task=evaluate task.model_path=checkpoints/ad01.h5
+```
+
+The dashboard can start without these files, but needs recordings to display and
+the checkpoint to score them. Restart it after adding files or regenerating scores.
+Training separately requires the normal training recordings in
+`dev_data/ToyCar/train/`; they are not required to use the dashboard.
+
 ## Project layout
 
 ```text
